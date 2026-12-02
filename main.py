@@ -31,9 +31,17 @@ RECIPE = (
 
 
 def main() -> None:
+    if not 1 <= len(RECIPE) <= 1000:
+        raise SystemExit(f"recipe is {len(RECIPE)} characters, outside the 1-1000 gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
+    # Read back and verify: the file the grader reads must be exactly
+    # the recipe, valid UTF-8, inside the gate. Fail loudly otherwise.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != RECIPE or not 1 <= len(written) <= 1000:
+        raise SystemExit("verification failed: /output/entry.txt does not match the recipe")
 
 
 if __name__ == "__main__":
